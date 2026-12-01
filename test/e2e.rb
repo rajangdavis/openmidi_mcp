@@ -53,7 +53,7 @@ Open3.popen3({ "OPENMIDI_DATA_DIR" => fixture_dir }, bin) do |stdin, stdout, std
     capabilities: {},
     clientInfo: { name: "openmidi-e2e", version: "0.1.0" },
   })
-  assert_eq(init.dig("result", "serverInfo", "name"), "openmidi", "serverInfo.name")
+  assert_eq(init.dig("result", "serverInfo", "name"), "openmidi_mcp", "serverInfo.name")
   stdin.puts(JSON.generate({ jsonrpc: "2.0", method: "notifications/initialized" }))
   stdin.flush
 
