@@ -5,10 +5,13 @@
 require "json"
 require "open3"
 
-crate_dir = ARGV[0] || "build/openmidi_mcp"
+crate_dir = ARGV[0] || "crate"
 target_dir = ENV["CARGO_TARGET_DIR"] || File.expand_path("../rmcp_dsl/target", __dir__)
-bin = File.join(target_dir, "debug", "openmidi")
-bin = File.join(crate_dir, "target", "debug", "openmidi") unless File.exist?(bin)
+bin = ENV["OPENMIDI_BIN"]
+if bin.nil? || bin.empty?
+  bin = File.join(target_dir, "debug", "openmidi_mcp")
+  bin = File.join(crate_dir, "target", "debug", "openmidi_mcp") unless File.exist?(bin)
+end
 abort "missing built binary: #{bin}" unless File.exist?(bin)
 
 fixture_dir = File.expand_path("fixtures", __dir__)

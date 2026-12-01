@@ -4,21 +4,43 @@ An [`rmcp_dsl`](https://github.com/rajangdavis/rmcp_dsl)-compiled Rust MCP serve
 
 Query any device's exact CC numbers, min/max ranges, PC layout, and TRS/5-pin/USB MIDI specs, and resolve device functions into validated `cc:<ch>:<cc>:<val>` or expression `cc:<ch>:<cc>:<min>:<max>` specs.
 
-## Quick start
+## Prebuilt binaries & installing
+
+Tagging a release (`git tag v0.1.0 && git push --tags`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which compiles and publishes stripped release archives + `SHA256SUMS.txt` directly from the self-contained Rust crate in `crate/` (no Ruby, `rmcp_dsl`, or `r2r-core` required in CI):
+
+- `aarch64-apple-darwin` (macOS Apple Silicon)
+- `x86_64-apple-darwin` (macOS Intel)
+- `x86_64-unknown-linux-gnu` (Linux x86_64)
+- `aarch64-unknown-linux-gnu` (Linux ARM64)
+- `x86_64-pc-windows-msvc` (Windows x86_64)
+
+Or build/install directly with Cargo (no Ruby needed):
 
 ```sh
+cargo install --path crate --locked
+```
+
+## Developing from the `rmcp_dsl` source
+
+Source of truth is `openmidi_mcp.rbst` + `bindings/openmidi_{model,store,query,spec}.rs`, compiled with [`rmcp_dsl`](https://github.com/rajangdavis/rmcp_dsl) (Ruby DSL compiled to Rust [`rmcp`](https://crates.io/crates/rmcp)):
+
+```sh
+# Regenerate crate/ after editing openmidi_mcp.rbst or bindings/openmidi_*.rs
+make emit
+
 # Optional: pre-fetch the full OpenMIDI database into ./data
 # (otherwise the server auto-caches it into ~/.cache/openmidi-mcp on first query)
 make fetch-data
 
-# Validate DSL, compile Rust crate (--locked against rmcp_dsl's vetted lock), run unit + stdio E2E tests
+# Validate DSL, verify crate/ matches rmcp_dsl output byte-for-byte, run Rust unit + stdio E2E tests
 make check
+
+# Build a stripped local release tarball under dist/
+make release
 
 # Run over stdio
 make run
 ```
-
-Built with [`rmcp_dsl`](https://github.com/rajangdavis/rmcp_dsl) (Ruby DSL compiled to Rust [`rmcp`](https://crates.io/crates/rmcp)).
 
 ## Data directory resolution
 

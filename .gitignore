@@ -1,4 +1,5 @@
 build/
+dist/
 target/
 data/*.json
 .DS_Store

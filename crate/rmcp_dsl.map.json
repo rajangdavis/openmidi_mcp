@@ -1,0 +1,113 @@
+{
+  "source": "openmidi_mcp.rbst",
+  "ranges": [
+    {
+      "from": 18,
+      "to": 20,
+      "dsl_line": 40,
+      "what": "params `EmptyParams`"
+    },
+    {
+      "from": 22,
+      "to": 27,
+      "dsl_line": 54,
+      "what": "params `SyncParams`"
+    },
+    {
+      "from": 33,
+      "to": 42,
+      "dsl_line": 69,
+      "what": "params `ListBrandsParams`"
+    },
+    {
+      "from": 67,
+      "to": 86,
+      "dsl_line": 85,
+      "what": "params `SearchDevicesParams`"
+    },
+    {
+      "from": 119,
+      "to": 130,
+      "dsl_line": 105,
+      "what": "params `GetDeviceParams`"
+    },
+    {
+      "from": 154,
+      "to": 172,
+      "dsl_line": 122,
+      "what": "params `FindCcParams`"
+    },
+    {
+      "from": 211,
+      "to": 232,
+      "dsl_line": 141,
+      "what": "params `ResolveCcSpecParams`"
+    },
+    {
+      "from": 285,
+      "to": 293,
+      "dsl_line": 173,
+      "what": "params `DeviceUriParams`"
+    },
+    {
+      "from": 335,
+      "to": 337,
+      "dsl_line": 30,
+      "what": "helper `bool_filter`"
+    },
+    {
+      "from": 388,
+      "to": 398,
+      "dsl_line": 43,
+      "what": "tool `database_stats`"
+    },
+    {
+      "from": 400,
+      "to": 410,
+      "dsl_line": 58,
+      "what": "tool `sync_database`"
+    },
+    {
+      "from": 412,
+      "to": 426,
+      "dsl_line": 74,
+      "what": "tool `list_brands`"
+    },
+    {
+      "from": 428,
+      "to": 442,
+      "dsl_line": 94,
+      "what": "tool `search_devices`"
+    },
+    {
+      "from": 444,
+      "to": 458,
+      "dsl_line": 111,
+      "what": "tool `get_device`"
+    },
+    {
+      "from": 460,
+      "to": 474,
+      "dsl_line": 130,
+      "what": "tool `find_cc`"
+    },
+    {
+      "from": 476,
+      "to": 491,
+      "dsl_line": 150,
+      "what": "tool `resolve_cc_spec`"
+    },
+    {
+      "from": 495,
+      "to": 499,
+      "dsl_line": 162,
+      "what": "resource `brands`"
+    },
+    {
+      "from": 501,
+      "to": 506,
+      "dsl_line": 178,
+      "what": "resource `device`"
+    }
+  ]
+}

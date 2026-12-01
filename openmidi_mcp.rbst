@@ -2,27 +2,30 @@
 # OpenMIDI MCP server compiled via rmcp_dsl (https://github.com/rajangdavis/rmcp_dsl).
 # Exposes Morningstar Engineering's OpenMIDI database (600+ MIDI devices, 26,000+ CCs)
 # plus a `resolve_cc_spec` helper that emits validated MIDI CC and expression specs.
-mcp "openmidi", version: "0.1.0",
+mcp "openmidi_mcp", version: "0.1.0",
     title: "OpenMIDI Dictionary",
     description: "Query Morningstar Engineering's OpenMIDI database (600+ MIDI pedals, amps, and synths) and resolve exact CC/PC specs.",
     website_url: "https://github.com/Morningstar-Engineering/openmidi",
     instructions: "Use search_devices and get_device to inspect MIDI implementations, find_cc to locate CC numbers, and resolve_cc_spec to produce validated cc:<ch>:<cc>:<val> or expression cc:<ch>:<cc>:<min>:<max> strings." do
   rust_crate "serde_json", "1"
   rust_crate "ureq", "2"
-  rust_file "bindings/openmidi.rs", as: :openmidi_rt
+  rust_file "bindings/openmidi_model.rs", as: :openmidi_model
+  rust_file "bindings/openmidi_store.rs", as: :openmidi_store
+  rust_file "bindings/openmidi_query.rs", as: :openmidi_query
+  rust_file "bindings/openmidi_spec.rs", as: :openmidi_spec
 
   setting :data_dir, env: "OPENMIDI_DATA_DIR", optional: true,
                      description: "Directory containing OpenMIDI mapping.json and all.json (defaults to ./data or ~/.cache/openmidi-mcp)"
 
-  rust_fn :database_stats, from: :openmidi_rt, args: [:string], returns: :string
-  rust_fn :sync_database, from: :openmidi_rt, args: [:string, :bool], returns: :string
-  rust_fn :list_brands, from: :openmidi_rt, args: [:string, :string, :i64], returns: :string
-  rust_fn :search_devices, from: :openmidi_rt, args: [:string, :string, :string, :string, :string, :string, :i64], returns: :string
-  rust_fn :get_device, from: :openmidi_rt, args: [:string, :string, :string, :bool], returns: :string
-  rust_fn :find_cc, from: :openmidi_rt, args: [:string, :string, :string, :string, :string, :i64], returns: :string
-  rust_fn :resolve_cc_spec, from: :openmidi_rt, args: [:string, :string, :string, :string, :i64, :i64, :string], returns: :string
-  rust_fn :complete_brands, from: :openmidi_rt, args: [:string, :string], returns: :string_list
-  rust_fn :complete_models, from: :openmidi_rt, args: [:string, :string], returns: :string_list
+  rust_fn :database_stats, from: :openmidi_store, args: [:string], returns: :string
+  rust_fn :sync_database, from: :openmidi_store, args: [:string, :bool], returns: :string
+  rust_fn :list_brands, from: :openmidi_query, args: [:string, :string, :i64], returns: :string
+  rust_fn :search_devices, from: :openmidi_query, args: [:string, :string, :string, :string, :string, :string, :i64], returns: :string
+  rust_fn :get_device, from: :openmidi_query, args: [:string, :string, :string, :bool], returns: :string
+  rust_fn :find_cc, from: :openmidi_query, args: [:string, :string, :string, :string, :string, :i64], returns: :string
+  rust_fn :resolve_cc_spec, from: :openmidi_spec, args: [:string, :string, :string, :string, :i64, :i64, :string], returns: :string
+  rust_fn :complete_brands, from: :openmidi_query, args: [:string, :string], returns: :string_list
+  rust_fn :complete_models, from: :openmidi_query, args: [:string, :string], returns: :string_list
 
   helper :bool_filter, args: [:bool?], returns: :string do |flag|
     if flag.nil?
