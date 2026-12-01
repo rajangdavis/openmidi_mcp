@@ -1,0 +1,2800 @@
+{
+  "meris": {
+    "mercury7": {
+      "midi_in": "TRS",
+      "midi_thru": false,
+      "phantom_power": "None",
+      "midi_clock": false,
+      "midi_channel": {
+        "instructions": "Hold down the left LED switch while powering up to enter Global Configuration mode.\nTurn the 'HI FREQUENCY' knob fully clockwise to activate MIDI in.\nTurn the 'PITCH VECTOR' knob to select your desired MIDI channel.\nNo light = Channel 1, Right most light = Channel 2 and so on.\nPower off and on the pedal to save.\nVisit the Mercury 7 manual for more information\nhttps://www.meris.us/wp-content/uploads/2017/03/Meris_Mercury7_full_Manual-v4.pdf.\n\n"
+      },
+      "instructions": null,
+      "pc": {
+        "description": null
+      },
+      "cc": [
+        {
+          "name": "Exp Pedal",
+          "value": 4,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "FX Bypass",
+          "value": 14,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 63
+        },
+        {
+          "name": "FX Enable",
+          "value": 14,
+          "description": "",
+          "type": "variable",
+          "min": 64,
+          "max": 127
+        },
+        {
+          "name": "Space Decay",
+          "value": 16,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Modulate",
+          "value": 17,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Mix",
+          "value": 18,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Lo Freq",
+          "value": 19,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Pitch Vector",
+          "value": 20,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Hi Freq",
+          "value": 21,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Predelay",
+          "value": 22,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Mod Speed",
+          "value": 23,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Pitch Vector Mix",
+          "value": 24,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Density ",
+          "value": 25,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Attack Time",
+          "value": 26,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Vibrato Depth",
+          "value": 27,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Swell Off",
+          "value": 28,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 63
+        },
+        {
+          "name": "Swell On",
+          "value": 28,
+          "description": "",
+          "type": "variable",
+          "min": 64,
+          "max": 127
+        },
+        {
+          "name": "Algorithm Select: Ultraplate",
+          "value": 29,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 63
+        },
+        {
+          "name": "Algorithm Select: Cathedra",
+          "value": 29,
+          "description": "",
+          "type": "variable",
+          "min": 64,
+          "max": 127
+        }
+      ]
+    }
+  },
+  "strymon": {
+    "mobius": {
+      "brand": "strymon",
+      "model": "mobius",
+      "brandName": "Strymon",
+      "modelName": "Mobius",
+      "device_type": "effect",
+      "email": "pdimarco58@gmail.com",
+      "url": "",
+      "midi_channel": {
+        "instructions": "Push and hold the Value knob to go into the Global Settings Menu.\nFrom there, turn the knob until you see MIDICH. Press the Value knob to select that option. You will now be able\nto select the MIDI channel for your device.\n\nTurn the knob to your desired channel. Once done, press the Value knob again to save the channel.\n"
+      },
+      "midi_inputs": [
+        {
+          "name": "MIDI IN",
+          "type": "5pin"
+        }
+      ],
+      "midi_outputs": [],
+      "midi_thru": "Yes",
+      "pc": {
+        "description": "Mobius presets are arranged in a grid of 100 numbered Banks (00-99) with 2 presets (A and B) within each Bank for\na total of 200 presets.\n\nBecause MIDI Program Change messages have a maximum number of 128 (0-127), the presets are grouped into 2 MIDI\nPatch Banks:\nMIDI BANK 0 = PRESETS 00A-63B\nMIDI BANK 1 = PRESETS 64A-99B\n\nThe presets are numbered sequentially within each bank:\nPRESET 00A = MIDI program # 0\nPRESET 00B = MIDI program # 1\nPRESET 01A = MIDI program # 2\nPRESET 01B = MIDI program # 3\nPRESET 02A = MIDI program # 4 etc. up to #127...\n\nMobius always powers up in MIDI Patch Bank 0, so if you plan to stay within the first 127 presets (00A-63B),\nsimply send a standard MIDI Program Change message to load a preset.\n\nIf you will be using MIDI Bank 1, it is advisable to send a standard MIDI Bank Change message [MIDI CC# 0 with a\nvalue equal to the MIDI Bank #] before each MIDI Program Change.\n"
+      },
+      "cc": [
+        {
+          "name": "MIDI Patch Bank #1",
+          "value": 0,
+          "description": " PRESETS 00A-63B",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "MIDI Patch Bank #2",
+          "value": 0,
+          "description": "PRESETS 64A-99B",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Param 1",
+          "value": 9,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Level",
+          "value": 15,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Param 2",
+          "value": 16,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Speed",
+          "value": 17,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Depth",
+          "value": 18,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Type Encoder - Chorus",
+          "value": 19,
+          "description": "Full featured Chorus with five distinct modes—dBucket, Multi, Vibrato, Detune and Digital.",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Type Encoder - Flanger",
+          "value": "19",
+          "description": "Deep and rich Flanger with a wide palette of sonic possibilities. 6 unique flanger algorithms.",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Type Encoder - Rotary",
+          "value": "19",
+          "description": "Accurate implementation of a rotary speaker cabinet commonly used with tonewheel organs and guitars.",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Type Encoder - Vibe",
+          "value": "19",
+          "description": "Recreation of the late ‘60s “vibe” circuit which was one of the first modulation effects of it’s time.",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Type Encoder - Phaser",
+          "value": "19",
+          "description": " Highly flexible phaser with 2, 4, 6, 8, 12, 16 stage, and barber pole modes. Feedback control and selectable LFO waveforms.",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Type Encoder - Filter",
+          "value": "19",
+          "description": " LFO synced filter with three filter types, eight LFO waveshapes and variable resonance.",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Type Encoder - Formant",
+          "value": "19",
+          "description": " Filter type that emulates the human vocal tract and also features selectable LFO waveforms.",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Type Encoder - Vintage Trem",
+          "value": "19",
+          "description": "Three distinctively different classic tremolo sounds from the ‘60s.",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Type Encoder - Pattern Trem",
+          "value": "19",
+          "description": " Pattern synced tremolo with user definable patterns and selectable LFO waveforms. ",
+          "type": "group",
+          "min": "8",
+          "max": "8"
+        },
+        {
+          "name": "Type Encoder - AutoSwell",
+          "value": "19",
+          "description": " Auto volume swell triggered by input signal. Rise time and envelope shape are variable. Speed/Depth knobs add chorus.",
+          "type": "group",
+          "min": "9",
+          "max": "9"
+        },
+        {
+          "name": "Type Encoder - Destroyer",
+          "value": "19",
+          "description": "Mangles your audio with bit & sample rate reduction, filters, and vinyl noise. Vinyl warping controlled by Speed/Depth knobs.",
+          "type": "group",
+          "min": "10",
+          "max": "10"
+        },
+        {
+          "name": "Type Encoder - Quadrature",
+          "value": "19",
+          "description": " Advanced frequency shifter, AM ring modulator, and FM modulator all with selectable LFO waveforms.",
+          "type": "group",
+          "min": "11",
+          "max": "11"
+        },
+        {
+          "name": "Tap Division - Whole Notes",
+          "value": 21,
+          "description": "Whole Note Division",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Tap Division - Half Notes",
+          "value": "21",
+          "description": "Half Note Division",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Tap Division - Quarter Notes",
+          "value": "21",
+          "description": "Quarter Note Division",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Tap Division - Dotted 8th Notes",
+          "value": "21",
+          "description": "Dotted 8th Note Division",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Tap Division - 8th Notes",
+          "value": "21",
+          "description": "8th Note Division",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Tap Division - Triplets",
+          "value": "21",
+          "description": "Triplet Division",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Tap Division - 16th Notes",
+          "value": "21",
+          "description": "16th Note Division",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Pre/Post Toggle",
+          "value": 22,
+          "description": "Pre/Post",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Flanger - Mode - Silver",
+          "value": 24,
+          "description": " A re-creation of the classic “silver box” flanger.",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Flanger - Mode - Grey",
+          "value": "24",
+          "description": "Classic “grey box” flanger featuring its unusual LFO waveshape",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Flanger - Mode - Black +",
+          "value": "24",
+          "description": "One of the most sought after flange sounds in history, with positive regeneration.",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Flanger - Mode - Black -",
+          "value": "24",
+          "description": " The black box flanger with negative regeneration.",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Flanger - Mode - Zero+",
+          "value": "24",
+          "description": "A through zero flanger with positive regeneration.",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Flanger - Mode - Zero -",
+          "value": "24",
+          "description": "A through zero flanger with negative regeneration",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Flanger - Regen",
+          "value": 25,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Flanger - Manual",
+          "value": 26,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Chorus - Mode - dBucket",
+          "value": 28,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Chorus - Mode - Multi",
+          "value": "28",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Chorus - Mode - Vibrato",
+          "value": "28",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Chorus - Mode - Detune",
+          "value": "28",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Chorus - Mode - Digital",
+          "value": "28",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Chorus - Mix",
+          "value": 29,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Chorus - Tone",
+          "value": 30,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "Vintage Trem - Mode - Tube",
+          "value": 31,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Vintage Trem - Mode - Harmonic",
+          "value": "31",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Vintage Trem - Mode - Photoresistor",
+          "value": "31",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Vintage Trem - Pan - Full",
+          "value": "31",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Vintage Trem - Pan - Off",
+          "value": 32,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Vintage Trem - Pan - Half",
+          "value": "32",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Vintage Trem - Pan - Full",
+          "value": "32",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Rotary - Horn Level",
+          "value": 34,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Rotary - Preamp Drive",
+          "value": 35,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Rotary - Slow Rotor Speed",
+          "value": 36,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Rotary - Acceleration",
+          "value": 37,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Rotary - Tap Select - 1 - Tap / 2 - Speed",
+          "value": 39,
+          "description": "Tap / Speed",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Tap Switch Tap/Speed",
+          "value": 39,
+          "description": "",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Vibe - Waveshape",
+          "value": 40,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Vibe - Low End",
+          "value": 41,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "Vibe - Headroom",
+          "value": 42,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Vibe - Mode - 1 - Vibrato / 2 - Chorus",
+          "value": 43,
+          "description": "Vibrato / Chorus",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Phaser - Mode - 2 Stage",
+          "value": 44,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Phaser - Mode - 4 Stage",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Phaser - Mode - 6 Stage",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Phaser - Mode - 8 Stage",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Phaser - Mode - 12 Stage",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Phaser - Mode - 16 Stage",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Phaser - Mode - Barber Pole",
+          "value": "44",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Phaser - Regen",
+          "value": 45,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Phaser - Waveshape - Sine",
+          "value": 46,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Phaser - Waveshape - Square",
+          "value": "46",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Phaser - Waveshape - Ramp",
+          "value": "46",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Phaser - Waveshape - Tri",
+          "value": "46",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Phaser - Waveshape - Saw",
+          "value": "46",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Phaser - Stereo Spread - Off",
+          "value": 47,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Phaser - Stereo Spread - 1/4",
+          "value": "47",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Phaser - Stereo Spread - Half",
+          "value": "47",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Phaser - Stereo Spread - 3/4",
+          "value": "47",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Phaser - Stereo Spread - Full",
+          "value": "47",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Filter - Mode - Low Pass",
+          "value": 48,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Filter - Mode - Wah",
+          "value": "48",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Filter - Mode - High Pass",
+          "value": "48",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Filter - Waveshape - Sine",
+          "value": 49,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Filter - Waveshape - Triangle",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Filter - Waveshape - Square",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Filter - Waveshape - Ramp",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Filter - Waveshape - Saw",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Filter - Waveshape - Random",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Filter - Waveshape - Envelop +",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Filter - Waveshape - Envelop -",
+          "value": "49",
+          "description": "",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Filter - Resonance",
+          "value": 50,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Filter - Dry Level",
+          "value": 51,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Filter - Frequency Middle",
+          "value": 52,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "Quadrature - Mode - AM",
+          "value": 53,
+          "description": "Like a tremolo with a crazy-wide speed range. Also commonly referred to  as a Ring Modulator.",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Quadrature - Mode - FM",
+          "value": "53",
+          "description": "Like a vibrato with a crazy-wide speed range.",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Quadrature - Mode - Frequency Shifter +",
+          "value": "53",
+          "description": "Offsets all frequencies by the same amount in the  positive direction.",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Quadrature - Mode - Frequency Shifter -",
+          "value": "53",
+          "description": "Offsets all frequencies by the same amount in the  negative direction.",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Quadrature - Shift 1",
+          "value": 54,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Quadrature - Mix",
+          "value": 55,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Sine",
+          "value": 56,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Triangle",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Square",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Ramp",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Saw",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Random",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Quadrature - LFO Waveshape - Envelope",
+          "value": "56",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.08",
+          "value": 57,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.10",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.12",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.14",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.17",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.20",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.25",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.30",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.35",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "8",
+          "max": "8"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.40",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "9",
+          "max": "9"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.50",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "10",
+          "max": "10"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.60",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "11",
+          "max": "11"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.70",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "12",
+          "max": "12"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.80",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "13",
+          "max": "13"
+        },
+        {
+          "name": "Autoswell - Rise Time - 0.90",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "14",
+          "max": "14"
+        },
+        {
+          "name": "Autoswell - Rise Time - 1.00",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "15",
+          "max": "15"
+        },
+        {
+          "name": "Autoswell - Rise Time - 1.20",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "16",
+          "max": "16"
+        },
+        {
+          "name": "Autoswell - Rise Time - 1.40",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "17",
+          "max": "17"
+        },
+        {
+          "name": "Autoswell - Rise Time - 1.70",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "18",
+          "max": "18"
+        },
+        {
+          "name": "Autoswell - Rise Time - 2.00",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "19",
+          "max": "19"
+        },
+        {
+          "name": "Autoswell - Rise Time - 2.50",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "20",
+          "max": "20"
+        },
+        {
+          "name": "Autoswell - Rise Time - 3.00",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "21",
+          "max": "21"
+        },
+        {
+          "name": "Autoswell - Rise Time - 4.00",
+          "value": "57",
+          "description": "",
+          "type": "group",
+          "min": "22",
+          "max": "22"
+        },
+        {
+          "name": "Autoswell - Shape - Exponential",
+          "value": 58,
+          "description": "Traditional ‘first order’ response. It starts to rise quickly, and then  slows as it approaches full volume.",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Autoswell - Shape - Quadratic",
+          "value": "58",
+          "description": " A ‘second order’ swell response. This gives a smoother rise and  approach to full volume.",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Autoswell - Shape - Ramp",
+          "value": "58",
+          "description": " A linear ramp that has a constant slope from rise to full volume.",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Autoswell - Shape - Logarithmic",
+          "value": "58",
+          "description": "The opposite of the Exponential response, this choice rises slowly  and picks up steam as it approaches full volume.",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 4 Bit",
+          "value": 59,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 4.5 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 5 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 5.5 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 6 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 6.5 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 7 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 7.5 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 8 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "8",
+          "max": "8"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 9 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "9",
+          "max": "9"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 10 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "10",
+          "max": "10"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 11 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "11",
+          "max": "11"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 12 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "12",
+          "max": "12"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 13 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "13",
+          "max": "13"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 14 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "14",
+          "max": "14"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 15 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "15",
+          "max": "15"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 16 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "16",
+          "max": "16"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 18 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "17",
+          "max": "17"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 20 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "18",
+          "max": "18"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 24 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "19",
+          "max": "19"
+        },
+        {
+          "name": "Destroyer - Bit Depth - 32 Bit",
+          "value": "59",
+          "description": "",
+          "type": "group",
+          "min": "20",
+          "max": "20"
+        },
+        {
+          "name": "Exp On/Off",
+          "value": 60,
+          "description": "",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Destroyer - Sample Rate - 750 Hz",
+          "value": 61,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 1 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 1.5 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 2 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 3 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 4 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 5 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 6 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 7 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "8",
+          "max": "8"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 8 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "9",
+          "max": "9"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 9 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "10",
+          "max": "10"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 10 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "11",
+          "max": "11"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 11 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "12",
+          "max": "12"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 12 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "13",
+          "max": "13"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 14 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "14",
+          "max": "14"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 16 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "15",
+          "max": "15"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 19 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "16",
+          "max": "16"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 24 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "17",
+          "max": "17"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 32 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "18",
+          "max": "18"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 48 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "19",
+          "max": "19"
+        },
+        {
+          "name": "Destroyer - Sample Rate - 96 kHz",
+          "value": "61",
+          "description": "",
+          "type": "group",
+          "min": "20",
+          "max": "20"
+        },
+        {
+          "name": "Destroyer - Filter - Off",
+          "value": 62,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Destroyer - Filter - Portable Vintage Amp",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Destroyer - Filter - Victrola Phonograph",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Destroyer - Filter - 70s Clock Radio",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Destroyer - Filter - Bullhorn Megaphone",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Destroyer - Filter - Cheerleader's Plastic Megaphone",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Destroyer - Filter - Antique Telephone Ear Piece",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Destroyer - Filter - Cell Phone",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "7",
+          "max": "7"
+        },
+        {
+          "name": "Destroyer - Filter - Apartment Intercom",
+          "value": "62",
+          "description": "",
+          "type": "group",
+          "min": "8",
+          "max": "8"
+        },
+        {
+          "name": "Destroyer - Vinyl",
+          "value": 63,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Destroyer - Mix",
+          "value": 64,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "Formant - Vowel 1 - AA",
+          "value": 65,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Formant - Vowel 1 - EE",
+          "value": "65",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Formant - Vowel 1 - EYE",
+          "value": "65",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Formant - Vowel 1 - OH",
+          "value": "65",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Formant - Vowel 1 - OOH",
+          "value": "65",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Formant - Vowel 1 - Random",
+          "value": "65",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Formant - Vowel 2 - AA",
+          "value": 66,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Formant - Vowel 2 - EE",
+          "value": "66",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Formant - Vowel 2 - EYE",
+          "value": "66",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Formant - Vowel 2 - OH",
+          "value": "66",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Formant - Vowel 2 - OOH",
+          "value": "66",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Formant - Vowel 2 - Random",
+          "value": "66",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Sine ",
+          "value": 67,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Square",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Ramp",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Saw",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Random",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Envelope",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Formant - LFO Waveshape - Expression",
+          "value": "67",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Phaser - Headroom",
+          "value": 68,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Filter - Stereo Spread - Off",
+          "value": 69,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Filter - Stereo Spread - 1/4",
+          "value": "69",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Filter - Stereo Spread - 1/2",
+          "value": "69",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Filter - Stereo Spread - 3/4",
+          "value": "69",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Filter - Stereo Spread - Full",
+          "value": "69",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "MIDI Clock Off/On",
+          "value": 70,
+          "description": "",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "A footswitch Press Down",
+          "value": 80,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "name": "A footswitch Press Up",
+          "value": 80,
+          "description": "",
+          "type": "variable",
+          "min": 127,
+          "max": 127
+        },
+        {
+          "name": "TAP footswitch Off",
+          "value": 81,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "name": "TAP footswitch On",
+          "value": 81,
+          "description": "",
+          "type": "variable",
+          "min": 127,
+          "max": 127
+        },
+        {
+          "name": "B footswitch Press Down",
+          "value": 82,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "name": "B footswitch Press Up",
+          "value": 82,
+          "description": "",
+          "type": "variable",
+          "min": 127,
+          "max": 127
+        },
+        {
+          "name": "Remote TAP",
+          "value": 93,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Expression Pedal",
+          "value": 100,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Bypass / Engage",
+          "value": 102,
+          "description": "",
+          "type": "fixed",
+          "min": 0,
+          "max": "127"
+        },
+        {
+          "name": "Pattern Trem - Beat 1",
+          "value": 105,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 17
+        },
+        {
+          "name": "Pattern Trem - Beat 2",
+          "value": 106,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 3",
+          "value": 107,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 4",
+          "value": 108,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 5",
+          "value": 109,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 6",
+          "value": 110,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 7",
+          "value": 111,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Beat 8",
+          "value": 112,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 18
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Sine",
+          "value": 113,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Triangle",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Square",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Rectangle",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Pulse",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Ramp",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "5",
+          "max": "5"
+        },
+        {
+          "name": "Pattern Trem - Waveshape - Saw",
+          "value": "113",
+          "description": "",
+          "type": "group",
+          "min": "6",
+          "max": "6"
+        },
+        {
+          "name": "Pattern Trem - Pan - Off / On",
+          "value": 114,
+          "description": "",
+          "type": "fixed",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "Formant - Stereo Speed - Off",
+          "value": 115,
+          "description": "",
+          "type": "group",
+          "min": 0,
+          "max": "0"
+        },
+        {
+          "name": "Filter - Stereo Spread - 1/4",
+          "value": "115",
+          "description": "",
+          "type": "group",
+          "min": "1",
+          "max": "1"
+        },
+        {
+          "name": "Filter - Stereo Spread - 1/2",
+          "value": "115",
+          "description": "",
+          "type": "group",
+          "min": "2",
+          "max": "2"
+        },
+        {
+          "name": "Filter - Stereo Spread - 3/4",
+          "value": "115",
+          "description": "",
+          "type": "group",
+          "min": "3",
+          "max": "3"
+        },
+        {
+          "name": "Filter - Stereo Spread - Full",
+          "value": "115",
+          "description": "",
+          "type": "group",
+          "min": "4",
+          "max": "4"
+        },
+        {
+          "name": "Phase Reset",
+          "value": 125,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    }
+  },
+  "morningstarengineering": {
+    "mc8": {
+      "midi_in": "DIN5",
+      "midi_thru": true,
+      "phantom_power": true,
+      "midi_clock": false,
+      "midi_channel": {
+        "instructions": "MIDI channel can be set in the Global Config menu or in the Editor.\n\n"
+      },
+      "instructions": null,
+      "pc": {
+        "description": "Send PC#0 to PC#29 to access Banks 1 - 30."
+      },
+      "cc": [
+        {
+          "name": "Bank Up",
+          "value": 0,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Bank Down",
+          "value": 1,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Set Toggle (All Presets)",
+          "value": 2,
+          "description": "",
+          "type": "variable",
+          "min": 127,
+          "max": 127
+        },
+        {
+          "name": "Set Toggle (Individual Presets)",
+          "value": 2,
+          "description": "CC Value 0 sets Preset A, 1 sets Preset B and so on",
+          "type": "variable",
+          "min": 0,
+          "max": 11
+        },
+        {
+          "name": "Clear Toggle (All Presets)",
+          "value": 3,
+          "description": "",
+          "type": "variable",
+          "min": 127,
+          "max": 127
+        },
+        {
+          "name": "Clear Toggle (Individual Presets)",
+          "value": 3,
+          "description": "CC Value 0 clears Preset A, 1 clears Preset B and so on",
+          "type": "variable",
+          "min": 0,
+          "max": 11
+        },
+        {
+          "name": "Page Toggle",
+          "value": 4,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Set MIDI Clock BPM MSB",
+          "value": 5,
+          "description": "Sets the MSB 2 bits for the MIDI Clock",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Set MIDI Clock BPM LSB",
+          "value": 6,
+          "description": "Sets the LSB 7 bits for the MIDI Clock",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Looper Mode",
+          "value": 7,
+          "description": "0 = Toggle Looper Mode, 1 = Engage, 2 = Disengage",
+          "type": "variable",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "MIDI Clock Tap",
+          "value": 8,
+          "description": "Engages the Tap Tempo function on the MIDI Clock",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Jump to last bank",
+          "value": 9,
+          "description": "0 = Ignore Bank Presets, 127 = Execute Bank Presets",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Engage Preset A",
+          "value": 10,
+          "description": "Value 0 = Do Nothing, 1 = On Press, 2 = On Release, 3 = On Long Press, 4 = On Long Press Release, 5 = On Double Tap, 6 = On Double Tap Release, 7 = On Double Tap Hold, 8 = On Double Tap Release, 9 = On Release All, 10 = On Long Press Scroll",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset B",
+          "value": 11,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset C",
+          "value": 12,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset D",
+          "value": 13,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset E",
+          "value": 14,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset F",
+          "value": 15,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset G",
+          "value": 16,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset H",
+          "value": 17,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset I",
+          "value": 18,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset J",
+          "value": 19,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset K",
+          "value": 20,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset L",
+          "value": 21,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset M",
+          "value": 22,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset N",
+          "value": 23,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset O",
+          "value": 24,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset P",
+          "value": 25,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset Q",
+          "value": 26,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset R",
+          "value": 27,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset S",
+          "value": 28,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset T",
+          "value": 29,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset U",
+          "value": 30,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Preset V",
+          "value": 31,
+          "description": "",
+          "type": "variable",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "Engage Expression 1",
+          "value": 51,
+          "description": "Engages Expression Preset 1",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Engage Expression 2",
+          "value": 52,
+          "description": "Engages Expression Preset 2",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Engage Expression 3",
+          "value": 53,
+          "description": "Engages Expression Preset 3",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        },
+        {
+          "name": "Engage Expression 4",
+          "value": 54,
+          "description": "Engages Expression Preset 4",
+          "type": "variable",
+          "min": 0,
+          "max": 127
+        }
+      ]
+    }
+  },
+  "neuraldsp": {
+    "quadcortex": {
+      "midi_in": "DIN5/USB",
+      "midi_thru": false,
+      "phantom_power": "None",
+      "midi_clock": true,
+      "instructions": null,
+      "midi_channel": {
+        "instructions": "\n"
+      },
+      "pc": {
+        "description": null
+      },
+      "cc": [
+        {
+          "description": "Preset Group 0 - 127",
+          "max": 0,
+          "min": 0,
+          "name": "Bank (MSB) - Preset Group 0 - 127",
+          "value": 0,
+          "type": "variable"
+        },
+        {
+          "description": "Preset Group 128 - 256",
+          "max": 1,
+          "min": 1,
+          "name": "Bank (MSB) - Preset Group 128 - 256",
+          "value": 0,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Expression Pedal 1",
+          "value": 1,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Expression Pedal 2",
+          "value": 2,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Bank (LSB) - Setlist change (PC)",
+          "value": 32,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch A",
+          "value": 35,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch B",
+          "value": 36,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch C",
+          "value": 37,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch D",
+          "value": 38,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch E",
+          "value": 39,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch F",
+          "value": 40,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch G",
+          "value": 41,
+          "type": "variable"
+        },
+        {
+          "description": "Preset/Stomp/Scene Mode, and Gig View",
+          "max": 127,
+          "min": 0,
+          "name": "Enable/Bypass Footswitch H",
+          "value": 42,
+          "type": "variable"
+        },
+        {
+          "description": "Scene select (A-H)",
+          "max": 7,
+          "min": 0,
+          "name": "Scene Select",
+          "value": 43,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Tempo BPM",
+          "value": 44,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Tuner On/Off (< CorOS 2.1.0)",
+          "value": 45,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 63,
+          "min": 0,
+          "name": "Tuner Off (>= CorOS 2.1.0)",
+          "value": 45,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 64,
+          "name": "Tuner On (>= CorOS 2.1.0)",
+          "value": 45,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 0,
+          "name": "Open/Close Gig View (< CorOS 2.1.0)",
+          "value": 46,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 63,
+          "min": 0,
+          "name": "Close Gig View (>= CorOS 2.1.0)",
+          "value": 46,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 127,
+          "min": 64,
+          "name": "Open Gig View (>= CorOS 2.1.0)",
+          "value": 46,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 0,
+          "min": 0,
+          "name": "Change Mode - Preset",
+          "value": 47,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 1,
+          "min": 1,
+          "name": "Change Mode - Scene",
+          "value": 47,
+          "type": "variable"
+        },
+        {
+          "description": null,
+          "max": 2,
+          "min": 2,
+          "name": "Change Mode - Stomp",
+          "value": 47,
+          "type": "variable"
+        },
+        {
+          "name": "Open / Close Looper UI (< CorOS 2.1.0)",
+          "value": 48,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Close Looper UI (>= CorOS 2.1.0)",
+          "value": 48,
+          "description": "",
+          "min": 0,
+          "max": 63,
+          "type": "variable"
+        },
+        {
+          "name": "Open Looper UI (>= CorOS 2.1.0)",
+          "value": 48,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Duplicate / Stop Duplicate",
+          "value": 49,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Enable / Disable One Shot",
+          "value": 50,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Enable / Disable Half Speed",
+          "value": 51,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Punch Feature",
+          "value": 52,
+          "description": "Value 0-63 = Punch Out\nValue 64-127 = Punch In/Punch Out\nValue 0-63 works as long as the parameter is set to momentary and value\n0-63 is sent on MIDI controller footswitch release",
+          "min": 0,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Record / Stop",
+          "value": 53,
+          "description": "• Value 0-63 = Stop recording\n• Value 64-127 = Record/Overdub/Stop\n*Value 0-63 works as long as the parameter is set to momentary and value\n0-63 is sent on MIDI controller footswitch release",
+          "min": 0,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Play / Stop",
+          "value": 54,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Enable / Disable Reverse",
+          "value": 55,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Undo / Redo",
+          "value": 56,
+          "description": "",
+          "min": 64,
+          "max": 127,
+          "type": "variable"
+        },
+        {
+          "name": "Duplicate Mode Parameter - Free",
+          "value": 57,
+          "description": "",
+          "min": 0,
+          "max": 0,
+          "type": "variable"
+        },
+        {
+          "name": "Duplicate Mode Parameter - Sync",
+          "value": 57,
+          "description": "",
+          "min": 1,
+          "max": 1,
+          "type": "variable"
+        },
+        {
+          "name": "Quantize Parameter",
+          "value": 58,
+          "description": "• Value 0 = OFF\n• Value 1-8 = 1-8 Beats\n• Value 9 = 16 Beats",
+          "min": 0,
+          "max": 9,
+          "type": "variable"
+        },
+        {
+          "name": "MIDI Clock Start",
+          "value": 59,
+          "description": "• Value 0 = OFF\n• Value 1 = ON",
+          "min": 0,
+          "max": 1,
+          "type": "variable"
+        },
+        {
+          "name": "Perform / Params mode",
+          "value": 60,
+          "description": "• Value 0 = Perform Mode\n• Value 1 = Params Mode",
+          "min": 0,
+          "max": 1,
+          "type": "variable"
+        },
+        {
+          "name": "Routing Mode parameter",
+          "value": 61,
+          "description": "Value 0-13 = Grid > I/Os > Multi Out",
+          "min": 0,
+          "max": 13,
+          "type": "variable"
+        }
+      ]
+    }
+  }
+}

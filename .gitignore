@@ -1,0 +1,4 @@
+build/
+target/
+data/*.json
+.DS_Store

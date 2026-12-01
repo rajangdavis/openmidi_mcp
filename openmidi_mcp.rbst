@@ -1,0 +1,196 @@
+# typed: true
+# OpenMIDI MCP server compiled via rmcp_dsl (https://github.com/rajangdavis/rmcp_dsl).
+# Exposes Morningstar Engineering's OpenMIDI database (600+ MIDI devices, 26,000+ CCs)
+# plus a `resolve_cc_spec` helper that emits validated MIDI CC and expression specs.
+mcp "openmidi", version: "0.1.0",
+    title: "OpenMIDI Dictionary",
+    description: "Query Morningstar Engineering's OpenMIDI database (600+ MIDI pedals, amps, and synths) and resolve exact CC/PC specs.",
+    website_url: "https://github.com/Morningstar-Engineering/openmidi",
+    instructions: "Use search_devices and get_device to inspect MIDI implementations, find_cc to locate CC numbers, and resolve_cc_spec to produce validated cc:<ch>:<cc>:<val> or expression cc:<ch>:<cc>:<min>:<max> strings." do
+  rust_crate "serde_json", "1"
+  rust_crate "ureq", "2"
+  rust_file "bindings/openmidi.rs", as: :openmidi_rt
+
+  setting :data_dir, env: "OPENMIDI_DATA_DIR", optional: true,
+                     description: "Directory containing OpenMIDI mapping.json and all.json (defaults to ./data or ~/.cache/openmidi-mcp)"
+
+  rust_fn :database_stats, from: :openmidi_rt, args: [:string], returns: :string
+  rust_fn :sync_database, from: :openmidi_rt, args: [:string, :bool], returns: :string
+  rust_fn :list_brands, from: :openmidi_rt, args: [:string, :string, :i64], returns: :string
+  rust_fn :search_devices, from: :openmidi_rt, args: [:string, :string, :string, :string, :string, :string, :i64], returns: :string
+  rust_fn :get_device, from: :openmidi_rt, args: [:string, :string, :string, :bool], returns: :string
+  rust_fn :find_cc, from: :openmidi_rt, args: [:string, :string, :string, :string, :string, :i64], returns: :string
+  rust_fn :resolve_cc_spec, from: :openmidi_rt, args: [:string, :string, :string, :string, :i64, :i64, :string], returns: :string
+  rust_fn :complete_brands, from: :openmidi_rt, args: [:string, :string], returns: :string_list
+  rust_fn :complete_models, from: :openmidi_rt, args: [:string, :string], returns: :string_list
+
+  helper :bool_filter, args: [:bool?], returns: :string do |flag|
+    if flag.nil?
+      ""
+    elsif flag
+      "true"
+    else
+      "false"
+    end
+  end
+
+  params :EmptyParams do
+  end
+
+  tool :database_stats, params: :EmptyParams,
+                        title: "OpenMIDI database stats",
+                        description: "Report the active OpenMIDI data path along with loaded brand, device, and CC counts",
+                        read_only: true, open_world: false do
+    body do
+      out = rust(:database_stats, (setting(:data_dir) || ""))
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :SyncParams do
+    field :force, :bool, default: true, description: "Always re-download mapping.json and all.json from Morningstar-Engineering/openmidi even if cached locally"
+  end
+
+  tool :sync_database, params: :SyncParams,
+                       title: "Sync OpenMIDI database",
+                       description: "Download or refresh mapping.json and all.json from Morningstar-Engineering/openmidi into the local cache",
+                       idempotent: true, open_world: true do
+    body do |force|
+      out = rust(:sync_database, (setting(:data_dir) || ""), force)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :ListBrandsParams do
+    field :query, :string, default: "", description: "Optional case-insensitive substring filter on brand name or slug"
+    field :limit, :i64, default: 200, min: 1, max: 500, description: "Maximum number of brands to return"
+  end
+
+  tool :list_brands, params: :ListBrandsParams,
+                     title: "List OpenMIDI brands",
+                     description: "List brands in the OpenMIDI database with slugs and device counts",
+                     read_only: true, open_world: false do
+    body do |query, limit|
+      out = rust(:list_brands, (setting(:data_dir) || ""), query, limit)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :SearchDevicesParams do
+    field :query, :string, default: "", description: "Optional search terms matched against brand, model, slug, or device type (e.g. 'quad cortex', 'mercury', 'reverb')"
+    field :brand, :string, default: "", description: "Optional brand filter (slug or display name, e.g. 'meris' or 'Strymon')"
+    field :midi_in, :string, default: "", description: "Optional MIDI input connector substring filter (e.g. 'TRS', '5pin', 'DIN5', 'USB', 'Tip Active')"
+    field :midi_clock, :bool, optional: true, description: "Optional filter for MIDI clock support"
+    field :midi_thru, :bool, optional: true, description: "Optional filter for MIDI thru support"
+    field :limit, :i64, default: 25, min: 1, max: 200, description: "Maximum number of matching devices to return"
+  end
+
+  tool :search_devices, params: :SearchDevicesParams,
+                        title: "Search OpenMIDI devices",
+                        description: "Search 600+ OpenMIDI devices by name, brand, or hardware MIDI capabilities",
+                        read_only: true, open_world: false do
+    body do |query, brand, midi_in, midi_clock, midi_thru, limit|
+      out = rust(:search_devices, (setting(:data_dir) || ""), query, brand, midi_in, bool_filter(midi_clock), bool_filter(midi_thru), limit)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :GetDeviceParams do
+    field :brand, :string, min_length: 1, description: "Brand slug or display name (e.g. 'meris', 'Strymon', 'neuraldsp')"
+    field :model, :string, min_length: 1, description: "Model slug or display name (e.g. 'mercury7', 'Mobius', 'Quad Cortex')"
+    field :include_cc, :bool, default: true, description: "Include the full CC table (set false for compact metadata/PC/channel instructions only)"
+  end
+
+  tool :get_device, params: :GetDeviceParams,
+                    title: "Get OpenMIDI device implementation",
+                    description: "Return a device's complete MIDI implementation (connectors, channel setup, PC docs, and CC table)",
+                    read_only: true, open_world: false do
+    body do |brand, model, include_cc|
+      out = rust(:get_device, (setting(:data_dir) || ""), brand, model, include_cc)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :FindCcParams do
+    field :query, :string, min_length: 1, description: "CC function name, description keywords, or CC number (e.g. 'bypass', 'tuner', 'exp', '14')"
+    field :brand, :string, default: "", description: "Optional brand filter (slug or display name)"
+    field :model, :string, default: "", description: "Optional model filter (slug or display name)"
+    field :cc_type, :string, default: "", description: "Optional CC type filter (e.g. 'variable', 'group', 'Parameter', 'System')"
+    field :limit, :i64, default: 30, min: 1, max: 200, description: "Maximum number of matching CC entries to return"
+  end
+
+  tool :find_cc, params: :FindCcParams,
+                 title: "Find MIDI CC messages",
+                 description: "Search OpenMIDI CC definitions across one device or the full database",
+                 read_only: true, open_world: false do
+    body do |query, brand, model, cc_type, limit|
+      out = rust(:find_cc, (setting(:data_dir) || ""), query, brand, model, cc_type, limit)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :ResolveCcSpecParams do
+    field :brand, :string, min_length: 1, description: "Brand slug or display name (e.g. 'meris', 'strymon')"
+    field :model, :string, min_length: 1, description: "Model slug or display name (e.g. 'mercury7', 'mobius')"
+    field :function, :string, min_length: 1, description: "CC function name or substring to match (e.g. 'FX Enable', 'Exp Pedal', 'Bypass', 'Speed')"
+    field :channel, :i64, min: 1, max: 16, description: "Target MIDI channel (1..16)"
+    field :value, :i64, optional: true, min: 0, max: 127, description: "Optional CC value for mode='cc' (defaults to the CC's documented max; validated against min..max)"
+    field :mode, :string, default: "cc", enum: ["cc", "exp"], description: "'cc' emits 'cc:<ch>:<cc>:<val>' for MC8 preset messages; 'exp' emits 'cc:<ch>:<cc>:<min>:<max>' for MC8 expression slots"
+  end
+
+  tool :resolve_cc_spec, params: :ResolveCcSpecParams,
+                         title: "Resolve MIDI CC spec",
+                         description: "Resolve a device's documented CC into a validated message spec ('cc:<ch>:<cc>:<val>' or 'cc:<ch>:<cc>:<min>:<max>')",
+                         read_only: true, open_world: false do
+    body do |brand, model, function, channel, value, mode|
+      val = value.nil? ? -1 : value
+      out = rust(:resolve_cc_spec, (setting(:data_dir) || ""), brand, model, function, channel, val, mode)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  resource :brands, uri: "openmidi://brands",
+                    title: "OpenMIDI Brands",
+                    description: "JSON directory of all brands and device counts in OpenMIDI",
+                    mime_type: "application/json" do
+    body do
+      out = rust(:list_brands, (setting(:data_dir) || ""), "", 500)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :DeviceUriParams do
+    field :brand, :string, min_length: 1, description: "Brand slug (e.g. 'meris')"
+    field :model, :string, min_length: 1, description: "Model slug (e.g. 'mercury7')"
+  end
+
+  resource :device, uri: "openmidi://device/{brand}/{model}",
+                    params: :DeviceUriParams,
+                    title: "OpenMIDI Device Implementation",
+                    description: "Full JSON MIDI implementation for one device in OpenMIDI",
+                    mime_type: "application/json" do
+    body do |brand, model|
+      out = rust(:get_device, (setting(:data_dir) || ""), brand, model, true)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+
+    complete do |arg, typed|
+      if arg == "brand"
+        rust(:complete_brands, "", typed)
+      else
+        rust(:complete_models, "", typed)
+      end
+    end
+  end
+
+  transport :stdio
+end

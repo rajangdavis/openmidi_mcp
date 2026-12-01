@@ -1,0 +1,44 @@
+{
+  "brands": [
+    {
+      "name": "Meris",
+      "value": "meris",
+      "models": [
+        {
+          "name": "Mercury 7",
+          "value": "mercury7"
+        }
+      ]
+    },
+    {
+      "name": "Strymon",
+      "value": "strymon",
+      "models": [
+        {
+          "name": "Mobius",
+          "value": "mobius"
+        }
+      ]
+    },
+    {
+      "name": "Morningstar Engineering",
+      "value": "morningstarengineering",
+      "models": [
+        {
+          "name": "MC8",
+          "value": "mc8"
+        }
+      ]
+    },
+    {
+      "name": "Neural DSP",
+      "value": "neuraldsp",
+      "models": [
+        {
+          "name": "Quad Cortex",
+          "value": "quadcortex"
+        }
+      ]
+    }
+  ]
+}
