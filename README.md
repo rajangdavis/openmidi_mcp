@@ -22,7 +22,7 @@ cargo install --path crate --locked
 
 ## Developing from the `rmcp_dsl` source
 
-Source of truth is `openmidi_mcp.rbst` + `bindings/openmidi_{model,store,query,spec}.rs`, compiled with [`rmcp_dsl`](https://github.com/rajangdavis/rmcp_dsl) (Ruby DSL compiled to Rust [`rmcp`](https://crates.io/crates/rmcp)):
+Source of truth is `openmidi_mcp.rbst` + `bindings/openmidi_{model,store,query,spec,a11y_text,a11y_doc,a11y_announce}.rs`, compiled with [`rmcp_dsl`](https://github.com/rajangdavis/rmcp_dsl) (Ruby DSL compiled to Rust [`rmcp`](https://crates.io/crates/rmcp)):
 
 ```sh
 # Regenerate crate/ after editing openmidi_mcp.rbst or bindings/openmidi_*.rs
@@ -60,7 +60,12 @@ make run
 | `sync_database` | Download/refresh `mapping.json` and `all.json` from upstream OpenMIDI |
 | `database_stats` | Report active data path, brand count, device count, and total CC count |
 | `openmidi://brands` | MCP resource listing all brands |
-| `openmidi://device/{brand}/{model}` | MCP resource template (with `completion/complete` for brand & model slugs) |
+| `describe_device_accessible` | Screen-reader-friendly device summary, step-by-step channel setup, PC docs, and CCs (`plain` prose or semantic `aria_html` with landmarks & `aria-live`) |
+| `screen_reader_cc_index` | Navigable, grouped screen-reader index of a device's Control Change messages (`plain` or `aria_html`) |
+| `announce_midi_spec` | Translate compact MIDI specs (`cc:<ch>:<cc>:<val>`, `cc:<ch>:<cc>:<min>:<max>`, `pc:<ch>:<prog>`) into spoken announcements verified against OpenMIDI |
+| `accessible_walkthrough` | MCP prompt guiding assistants to respond in VoiceOver/NVDA-friendly linear prose with spoken MIDI announcements |
+| `openmidi://device/{brand}/{model}` | MCP resource template (JSON implementation, with `completion/complete` for brand & model slugs) |
+| `openmidi://accessible/{brand}/{model}` | MCP resource template (screen-reader plain-text reference, with `completion/complete`) |
 
 ## Code Mode example
 

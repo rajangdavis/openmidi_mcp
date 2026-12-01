@@ -62,7 +62,7 @@ Open3.popen3({ "OPENMIDI_DATA_DIR" => fixture_dir }, bin) do |stdin, stdout, std
   tool_names = tools_resp.dig("result", "tools").map { |t| t["name"] }.sort
   assert_eq(
     tool_names,
-    %w[database_stats find_cc get_device list_brands resolve_cc_spec search_devices sync_database],
+    %w[announce_midi_spec database_stats describe_device_accessible find_cc get_device list_brands resolve_cc_spec screen_reader_cc_index search_devices sync_database],
     "tools/list"
   )
 
@@ -71,8 +71,8 @@ Open3.popen3({ "OPENMIDI_DATA_DIR" => fixture_dir }, bin) do |stdin, stdout, std
 
   tmpl_resp = call.call("resources/templates/list")
   assert_eq(
-    tmpl_resp.dig("result", "resourceTemplates").map { |r| r["uriTemplate"] },
-    ["openmidi://device/{brand}/{model}"],
+    tmpl_resp.dig("result", "resourceTemplates").map { |r| r["uriTemplate"] }.sort,
+    ["openmidi://accessible/{brand}/{model}", "openmidi://device/{brand}/{model}"],
     "resources/templates/list"
   )
 
@@ -147,8 +147,56 @@ Open3.popen3({ "OPENMIDI_DATA_DIR" => fixture_dir }, bin) do |stdin, stdout, std
   })
   assert_eq(comp_resp.dig("result", "completion", "values"), ["meris"], "completion brand=me")
 
+  # 12. Screen-reader device description (plain + aria_html)
+  a11y_plain_resp = call.call("tools/call", {
+    name: "describe_device_accessible",
+    arguments: { brand: "meris", model: "mercury7", detail: "standard", section: "all", format: "plain" },
+  })
+  a11y_plain = a11y_plain_resp.dig("result", "content", 0, "text")
+  assert_true(a11y_plain.include?("Meris Mercury 7"), "a11y plain includes device name")
+  assert_true(a11y_plain.include?("quarter-inch TRS"), "a11y plain expands TRS")
+  assert_true(!a11y_plain.include?("|"), "a11y plain avoids pipe tables")
+
+  a11y_html_resp = call.call("tools/call", {
+    name: "describe_device_accessible",
+    arguments: { brand: "meris", model: "mercury7", detail: "full", format: "aria_html" },
+  })
+  a11y_html = a11y_html_resp.dig("result", "content", 0, "text")
+  assert_true(a11y_html.include?("aria-live=\"polite\""), "a11y html includes aria-live status")
+  assert_true(a11y_html.include?("<th scope=\"col\">CC Number</th>"), "a11y html includes scoped headers")
+
+  # 13. Screen-reader CC index & spoken MIDI spec announcements
+  cc_idx_resp = call.call("tools/call", {
+    name: "screen_reader_cc_index",
+    arguments: { brand: "meris", model: "mercury7", group_by: "type", format: "plain" },
+  })
+  cc_idx = cc_idx_resp.dig("result", "content", 0, "text")
+  assert_true(cc_idx.include?("Group:"), "screen_reader_cc_index groups controls")
+
+  ann_resp = call.call("tools/call", {
+    name: "announce_midi_spec",
+    arguments: { spec: "cc:2:14:127", brand: "meris", model: "mercury7", verbosity: "normal" },
+  })
+  ann = ann_resp.dig("result", "content", 0, "text")
+  assert_true(ann.include?("FX Enable") && ann.include?("Channel 2"), "announce_midi_spec resolves FX Enable")
+
+  # 14. Accessible resource template + prompt
+  acc_res = call.call("resources/read", { uri: "openmidi://accessible/meris/mercury7" })
+  acc_text = acc_res.dig("result", "contents", 0, "text")
+  assert_true(acc_text.include?("Meris Mercury 7") && !acc_text.include?("|"), "openmidi://accessible resource")
+
+  prompts_resp = call.call("prompts/list")
+  assert_eq(prompts_resp.dig("result", "prompts").map { |p| p["name"] }, ["accessible_walkthrough"], "prompts/list")
+
+  prompt_get = call.call("prompts/get", {
+    name: "accessible_walkthrough",
+    arguments: { device: "Meris Mercury 7", verbosity: "brief" },
+  })
+  prompt_text = prompt_get.dig("result", "messages", 0, "content", "text")
+  assert_true(prompt_text.include?("describe_device_accessible"), "prompts/get accessible_walkthrough")
+
   stdin.close
   wait_thr.join
 end
 
-puts "PASS: openmidi_mcp e2e (11 checks)"
+puts "PASS: openmidi_mcp e2e (14 checks)"

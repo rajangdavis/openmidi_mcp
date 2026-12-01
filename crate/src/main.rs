@@ -3,6 +3,8 @@ use rmcp::{handler::server::wrapper::Parameters, tool_handler, tool_router, Serv
 use rmcp::tool;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+use rmcp::{prompt, prompt_handler, prompt_router};
+use rmcp::model::{PromptMessage, Role};
 use rmcp::model::{CompleteRequestParams, CompleteResult, CompletionInfo, Reference};
 use rmcp::model::{ListResourcesResult, PaginatedRequestParams, ReadResourceRequestParams, ReadResourceResponse, ReadResourceResult, Resource, ResourceContents, ListResourceTemplatesResult, ResourceTemplate};
 use rmcp::service::RequestContext;
@@ -14,6 +16,9 @@ mod openmidi_model;
 mod openmidi_store;
 mod openmidi_query;
 mod openmidi_spec;
+mod openmidi_a11y_text;
+mod openmidi_a11y_doc;
+mod openmidi_a11y_announce;
 
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 struct EmptyParams {
@@ -283,6 +288,222 @@ impl ResolveCcSpecParams {
 }
 
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
+struct AccessibleDeviceParams {
+    #[schemars(description = "Brand slug or display name (e.g. 'meris', 'Strymon')")]
+    #[schemars(length(min = 1))]
+    brand: String,
+    #[schemars(description = "Model slug or display name (e.g. 'mercury7', 'Mobius')")]
+    #[schemars(length(min = 1))]
+    model: String,
+    #[schemars(description = "Verbosity level for screen readers: 'brief' (1-paragraph summary), 'standard' (summary + setup + PC + top CCs), or 'full' (complete CC list)")]
+    #[schemars(extend("enum" = ["brief", "standard", "full"]))]
+    #[serde(default = "default_accessible_device_params_detail")]
+    detail: String,
+    #[schemars(description = "Jump directly to a single section without listening to the rest")]
+    #[schemars(extend("enum" = ["all", "overview", "setup", "pc", "cc"]))]
+    #[serde(default = "default_accessible_device_params_section")]
+    section: String,
+    #[schemars(description = "Optional filter to narrow spoken CC entries (keyword or CC number)")]
+    #[serde(default = "default_accessible_device_params_cc_filter")]
+    cc_filter: String,
+    #[schemars(description = "'plain' for speech-friendly VoiceOver/NVDA prose (no pipe tables) or 'aria_html' for semantic WCAG HTML5 with landmarks, captions, and aria-live status")]
+    #[schemars(extend("enum" = ["plain", "aria_html"]))]
+    #[serde(default = "default_accessible_device_params_format")]
+    format: String,
+}
+
+fn default_accessible_device_params_detail() -> String {
+    "standard".to_string()
+}
+
+fn default_accessible_device_params_section() -> String {
+    "all".to_string()
+}
+
+fn default_accessible_device_params_cc_filter() -> String {
+    "".to_string()
+}
+
+fn default_accessible_device_params_format() -> String {
+    "plain".to_string()
+}
+
+impl AccessibleDeviceParams {
+    fn check(&self) -> Result<(), String> {
+        {
+            let v = &self.brand;
+            if v.chars().count() < 1 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "brand", v.chars().count(), 1));
+            }
+        }
+        {
+            let v = &self.model;
+            if v.chars().count() < 1 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "model", v.chars().count(), 1));
+            }
+        }
+        {
+            let v = &self.detail;
+            if !["brief", "standard", "full"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "detail", v, "brief, standard, full"));
+            }
+        }
+        {
+            let v = &self.section;
+            if !["all", "overview", "setup", "pc", "cc"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "section", v, "all, overview, setup, pc, cc"));
+            }
+        }
+        {
+            let v = &self.format;
+            if !["plain", "aria_html"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "format", v, "plain, aria_html"));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+struct ScreenReaderCcIndexParams {
+    #[schemars(description = "Brand slug or display name")]
+    #[schemars(length(min = 1))]
+    brand: String,
+    #[schemars(description = "Model slug or display name")]
+    #[schemars(length(min = 1))]
+    model: String,
+    #[schemars(description = "Group CC announcements by OpenMIDI type or sort numerically by CC number")]
+    #[schemars(extend("enum" = ["type", "cc_number"]))]
+    #[serde(default = "default_screen_reader_cc_index_params_group_by")]
+    group_by: String,
+    #[schemars(description = "Optional keyword or CC number filter")]
+    #[serde(default = "default_screen_reader_cc_index_params_query")]
+    query: String,
+    #[schemars(description = "'plain' for numbered spoken lists or 'aria_html' for semantic HTML headings and lists")]
+    #[schemars(extend("enum" = ["plain", "aria_html"]))]
+    #[serde(default = "default_screen_reader_cc_index_params_format")]
+    format: String,
+}
+
+fn default_screen_reader_cc_index_params_group_by() -> String {
+    "type".to_string()
+}
+
+fn default_screen_reader_cc_index_params_query() -> String {
+    "".to_string()
+}
+
+fn default_screen_reader_cc_index_params_format() -> String {
+    "plain".to_string()
+}
+
+impl ScreenReaderCcIndexParams {
+    fn check(&self) -> Result<(), String> {
+        {
+            let v = &self.brand;
+            if v.chars().count() < 1 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "brand", v.chars().count(), 1));
+            }
+        }
+        {
+            let v = &self.model;
+            if v.chars().count() < 1 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "model", v.chars().count(), 1));
+            }
+        }
+        {
+            let v = &self.group_by;
+            if !["type", "cc_number"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "group_by", v, "type, cc_number"));
+            }
+        }
+        {
+            let v = &self.format;
+            if !["plain", "aria_html"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "format", v, "plain, aria_html"));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+struct AnnounceMidiSpecParams {
+    #[schemars(description = "MIDI message spec to announce: 'cc:<ch>:<cc>:<val>', 'cc:<ch>:<cc>:<min>:<max>', or 'pc:<ch>:<prog>'")]
+    #[schemars(length(min = 4))]
+    spec: String,
+    #[schemars(description = "Optional brand slug or display name to resolve the CC function and range in OpenMIDI")]
+    #[serde(default = "default_announce_midi_spec_params_brand")]
+    brand: String,
+    #[schemars(description = "Optional model slug or display name to resolve the CC function and range in OpenMIDI")]
+    #[serde(default = "default_announce_midi_spec_params_model")]
+    model: String,
+    #[schemars(description = "Announcement verbosity for speech output")]
+    #[schemars(extend("enum" = ["terse", "normal", "detailed"]))]
+    #[serde(default = "default_announce_midi_spec_params_verbosity")]
+    verbosity: String,
+}
+
+fn default_announce_midi_spec_params_brand() -> String {
+    "".to_string()
+}
+
+fn default_announce_midi_spec_params_model() -> String {
+    "".to_string()
+}
+
+fn default_announce_midi_spec_params_verbosity() -> String {
+    "normal".to_string()
+}
+
+impl AnnounceMidiSpecParams {
+    fn check(&self) -> Result<(), String> {
+        {
+            let v = &self.spec;
+            if v.chars().count() < 4 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "spec", v.chars().count(), 4));
+            }
+        }
+        {
+            let v = &self.verbosity;
+            if !["terse", "normal", "detailed"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "verbosity", v, "terse, normal, detailed"));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+struct AccessibleWalkthroughPromptParams {
+    #[schemars(description = "Pedal, amp, or synth name (e.g. 'Meris Mercury 7', 'Strymon Mobius')")]
+    #[schemars(length(min = 1))]
+    device: String,
+    #[schemars(description = "Optional task (e.g. 'set MIDI channel and map expression pedal')")]
+    goal: Option<String>,
+    #[schemars(description = "Preferred screen-reader detail level (default: standard)")]
+    #[schemars(extend("enum" = ["brief", "standard", "full"]))]
+    verbosity: Option<String>,
+}
+
+impl AccessibleWalkthroughPromptParams {
+    fn check(&self) -> Result<(), String> {
+        {
+            let v = &self.device;
+            if v.chars().count() < 1 {
+                return Err(format!("error: invalid value for {}: it has {} characters, fewer than the minimum of {}", "device", v.chars().count(), 1));
+            }
+        }
+        if let Some(v) = &self.verbosity {
+            if !["brief", "standard", "full"].contains(&v.as_str()) {
+                return Err(format!("error: invalid value for {}: {:?} is not one of {}", "verbosity", v, "brief, standard, full"));
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize, JsonSchema)]
 struct DeviceUriParams {
     #[schemars(description = "Brand slug (e.g. 'meris')")]
     #[schemars(length(min = 1))]
@@ -331,6 +552,7 @@ fn percent_decode(s: &str) -> Result<String, String> {
 }
 
 static RE_1: LazyLock<Regex> = LazyLock::new(|| Regex::new("^openmidi://device/([^/?#]*)/([^/?#]*)$").unwrap());
+static RE_2: LazyLock<Regex> = LazyLock::new(|| Regex::new("^openmidi://accessible/([^/?#]*)/([^/?#]*)$").unwrap());
 
 fn helper_bool_filter(flag: Option<bool>) -> String {
     match flag { None => { "".to_string() }, Some(flag) => { if flag { "true".to_string() } else { "false".to_string() } } }
@@ -489,6 +711,75 @@ impl OpenmidiMcp {
             Err(e) => CallToolResult::error(vec![ContentBlock::text(e)]),
         })
     }
+
+    #[tool(description = "Format a device's MIDI implementation for screen readers (VoiceOver/NVDA/JAWS) as clean linear prose or semantic ARIA HTML", title = "Screen-reader device description", annotations(title = "Screen-reader device description", read_only_hint = true, open_world_hint = false))]
+    fn describe_device_accessible(&self, Parameters(params): Parameters<AccessibleDeviceParams>) -> Result<CallToolResult, rmcp::ErrorData> {
+        if let Err(e) = params.check() {
+            return Ok(CallToolResult::error(vec![ContentBlock::text(e)]));
+        }
+        let AccessibleDeviceParams { brand, model, detail, section, cc_filter, format } = params;
+        Ok(match (|| -> Result<String, String> {
+            let out = openmidi_a11y_doc::describe_device_accessible(&settings().data_dir.clone().unwrap_or_else(|| "".to_string()), &brand, &model, &detail, &section, &cc_filter, &format);
+            if out.starts_with("error:") { return Err(out); }
+            Ok(out)
+        })() {
+            Ok(s) => CallToolResult::success(vec![ContentBlock::text(s)]),
+            Err(e) => CallToolResult::error(vec![ContentBlock::text(e)]),
+        })
+    }
+
+    #[tool(description = "Generate a navigable, screen-reader-optimized index of a device's MIDI Control Change messages", title = "Screen-reader CC index", annotations(title = "Screen-reader CC index", read_only_hint = true, open_world_hint = false))]
+    fn screen_reader_cc_index(&self, Parameters(params): Parameters<ScreenReaderCcIndexParams>) -> Result<CallToolResult, rmcp::ErrorData> {
+        if let Err(e) = params.check() {
+            return Ok(CallToolResult::error(vec![ContentBlock::text(e)]));
+        }
+        let ScreenReaderCcIndexParams { brand, model, group_by, query, format } = params;
+        Ok(match (|| -> Result<String, String> {
+            let out = openmidi_a11y_doc::screen_reader_cc_index(&settings().data_dir.clone().unwrap_or_else(|| "".to_string()), &brand, &model, &group_by, &query, &format);
+            if out.starts_with("error:") { return Err(out); }
+            Ok(out)
+        })() {
+            Ok(s) => CallToolResult::success(vec![ContentBlock::text(s)]),
+            Err(e) => CallToolResult::error(vec![ContentBlock::text(e)]),
+        })
+    }
+
+    #[tool(description = "Translate a compact MIDI spec ('cc:2:14:127', 'cc:2:4:0:127', 'pc:5:12') into a clear spoken screen-reader announcement cross-checked against OpenMIDI", title = "Announce MIDI spec for screen readers", annotations(title = "Announce MIDI spec for screen readers", read_only_hint = true, open_world_hint = false))]
+    fn announce_midi_spec(&self, Parameters(params): Parameters<AnnounceMidiSpecParams>) -> Result<CallToolResult, rmcp::ErrorData> {
+        if let Err(e) = params.check() {
+            return Ok(CallToolResult::error(vec![ContentBlock::text(e)]));
+        }
+        let AnnounceMidiSpecParams { spec, brand, model, verbosity } = params;
+        Ok(match (|| -> Result<String, String> {
+            let out = openmidi_a11y_announce::announce_midi_spec(&settings().data_dir.clone().unwrap_or_else(|| "".to_string()), &spec, &brand, &model, &verbosity);
+            if out.starts_with("error:") { return Err(out); }
+            Ok(out)
+        })() {
+            Ok(s) => CallToolResult::success(vec![ContentBlock::text(s)]),
+            Err(e) => CallToolResult::error(vec![ContentBlock::text(e)]),
+        })
+    }
+}
+
+#[prompt_router]
+impl OpenmidiMcp {
+    #[prompt(name = "accessible_walkthrough", description = "Guide the assistant to look up a device in OpenMIDI and respond in VoiceOver/NVDA-friendly linear prose with spoken MIDI announcements", title = "Screen-reader MIDI walkthrough")]
+    async fn prompt_accessible_walkthrough(&self, Parameters(params): Parameters<AccessibleWalkthroughPromptParams>) -> Result<Vec<PromptMessage>, rmcp::ErrorData> {
+        if let Err(e) = params.check() {
+            return Err(rmcp::ErrorData::invalid_params(e, None));
+        }
+        let AccessibleWalkthroughPromptParams { device, goal, verbosity } = params;
+        let mut messages: Vec<PromptMessage> = Vec::new();
+        match (|| -> Result<String, String> {
+            let level = verbosity.clone().unwrap_or_else(|| "standard".to_string());
+            let task = goal.clone().unwrap_or_else(|| "explain MIDI channel setup, connectors, and key Control Change mappings".to_string());
+            Ok(format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("Help a screen-reader user configure {} using openmidi_mcp (detail: {}).\n\n", device, level), "Accessibility rules for your response:\n"), format!("1. Call search_devices if needed to resolve the exact brand and model slugs, then call describe_device_accessible (format: plain, detail: {}) and screen_reader_cc_index as needed.\n", level)), "2. Whenever you produce a MIDI message spec via resolve_cc_spec, also call announce_midi_spec so every message has a clear spoken explanation.\n"), "3. Lead with a one-sentence summary, use short numbered steps, avoid Markdown pipe tables and ASCII art, and spell out hardware connectors and physical switch/knob actions clearly.\n\n"), format!("User goal: {}", task)))
+})() {
+            Ok(s) => messages.push(PromptMessage::new_text(Role::User, s)),
+            Err(e) => return Err(rmcp::ErrorData::invalid_params(e, None)),
+        }
+        Ok(messages)
+    }
 }
 
 impl OpenmidiMcp {
@@ -504,13 +795,21 @@ impl OpenmidiMcp {
         if out.starts_with("error:") { return Err(out); }
         Ok(vec![ResourceContents::text(out, uri).with_mime_type("application/json")])
     }
+
+    fn resource_accessible_device(&self, params: DeviceUriParams, uri: &str) -> Result<Vec<ResourceContents>, String> {
+        let DeviceUriParams { brand, model } = params;
+        let out = openmidi_a11y_doc::describe_device_accessible(&settings().data_dir.clone().unwrap_or_else(|| "".to_string()), &brand, &model, &"full", &"all", &"", &"plain");
+        if out.starts_with("error:") { return Err(out); }
+        Ok(vec![ResourceContents::text(out, uri).with_mime_type("text/plain")])
+    }
 }
 
 #[tool_handler(router = Self::tool_router())]
+#[prompt_handler]
 impl ServerHandler for OpenmidiMcp {
     fn get_info(&self) -> rmcp::model::ServerConfig {
-        rmcp::model::ServerConfig::new(rmcp::model::ServerCapabilities::builder().enable_tools().enable_resources().enable_completions().build())
-            .with_server_info(rmcp::model::Implementation::new("openmidi_mcp", "0.1.0").with_title("OpenMIDI Dictionary").with_description("Query Morningstar Engineering's OpenMIDI database (600+ MIDI pedals, amps, and synths) and resolve exact CC/PC specs.").with_website_url("https://github.com/Morningstar-Engineering/openmidi")).with_instructions("Use search_devices and get_device to inspect MIDI implementations, find_cc to locate CC numbers, and resolve_cc_spec to produce validated cc:<ch>:<cc>:<val> or expression cc:<ch>:<cc>:<min>:<max> strings.".to_string())
+        rmcp::model::ServerConfig::new(rmcp::model::ServerCapabilities::builder().enable_tools().enable_prompts().enable_resources().enable_completions().build())
+            .with_server_info(rmcp::model::Implementation::new("openmidi_mcp", "0.1.0").with_title("OpenMIDI Dictionary").with_description("Query Morningstar Engineering's OpenMIDI database (600+ MIDI pedals, amps, and synths) and resolve exact CC/PC specs.").with_website_url("https://github.com/Morningstar-Engineering/openmidi")).with_instructions("Use search_devices and get_device to inspect MIDI implementations, find_cc and resolve_cc_spec for validated CC/expression specs, and describe_device_accessible, screen_reader_cc_index, and announce_midi_spec for screen-reader-optimized plain prose or semantic ARIA HTML output.".to_string())
     }
 
     async fn list_resources(&self, _request: Option<PaginatedRequestParams>, _context: RequestContext<RoleServer>) -> Result<ListResourcesResult, rmcp::ErrorData> {
@@ -526,6 +825,7 @@ impl ServerHandler for OpenmidiMcp {
         Ok(ListResourceTemplatesResult {
             resource_templates: vec![
                 ResourceTemplate::new("openmidi://device/{brand}/{model}", "device").with_title("OpenMIDI Device Implementation").with_description("Full JSON MIDI implementation for one device in OpenMIDI").with_mime_type("application/json"),
+                ResourceTemplate::new("openmidi://accessible/{brand}/{model}", "accessible_device").with_title("Accessible OpenMIDI Device Reference").with_description("Screen-reader-optimized plain-text MIDI implementation for one device").with_mime_type("text/plain"),
             ],
             ..Default::default()
         })
@@ -545,6 +845,19 @@ impl ServerHandler for OpenmidiMcp {
                 Err(e) => Err(rmcp::ErrorData::resource_not_found(e, Some(rmcp::serde_json::json!({ "uri": request.uri })))),
             };
         }
+        if let Some(caps) = RE_2.captures(request.uri.as_str()) {
+            let params = DeviceUriParams {
+                brand: percent_decode(&caps[1]).map_err(|e| rmcp::ErrorData::invalid_params(format!("invalid percent-encoding in `{{brand}}`: {}", e), None))?,
+                model: percent_decode(&caps[2]).map_err(|e| rmcp::ErrorData::invalid_params(format!("invalid percent-encoding in `{{model}}`: {}", e), None))?,
+            };
+            if let Err(e) = params.check() {
+                return Err(rmcp::ErrorData::invalid_params(e, None));
+            }
+            return match self.resource_accessible_device(params, &request.uri) {
+                Ok(contents) => Ok(ReadResourceResult::new(contents).into()),
+                Err(e) => Err(rmcp::ErrorData::resource_not_found(e, Some(rmcp::serde_json::json!({ "uri": request.uri })))),
+            };
+        }
         match request.uri.as_str() {
             "openmidi://brands" => match self.resource_brands(&request.uri) {
                 Ok(contents) => Ok(ReadResourceResult::new(contents).into()),
@@ -558,6 +871,10 @@ impl ServerHandler for OpenmidiMcp {
         let typed = request.argument.value.as_str();
         let values: Vec<String> = match &request.r#ref {
             Reference::Prompt(p) => match (p.name.as_str(), request.argument.name.as_str()) {
+                ("accessible_walkthrough", "device") => return Ok(CompleteResult::default()),
+                ("accessible_walkthrough", "goal") => return Ok(CompleteResult::default()),
+                ("accessible_walkthrough", "verbosity") => vec!["brief".to_string(), "standard".to_string(), "full".to_string()],
+                ("accessible_walkthrough", other) => return Err(rmcp::ErrorData::invalid_params(format!("prompt `{}` has no argument `{}`", "accessible_walkthrough", other), None)),
                 (name, _) => return Err(rmcp::ErrorData::invalid_params(format!("unknown prompt `{name}`"), None)),
             },
             Reference::Resource(t) => match (t.uri.as_str(), request.argument.name.as_str()) {
@@ -569,6 +886,14 @@ impl ServerHandler for OpenmidiMcp {
                     }
                 },
                 ("openmidi://device/{brand}/{model}", other) => return Err(rmcp::ErrorData::invalid_params(format!("resource template `{}` has no argument `{}`", "openmidi://device/{brand}/{model}", other), None)),
+                ("openmidi://accessible/{brand}/{model}", arg @ ("brand" | "model")) => {
+                    let arg = arg.to_string();
+                    let typed = typed.to_string();
+                    {
+                        if arg == "brand" { openmidi_query::complete_brands(&"", &typed) } else { openmidi_query::complete_models(&"", &typed) }
+                    }
+                },
+                ("openmidi://accessible/{brand}/{model}", other) => return Err(rmcp::ErrorData::invalid_params(format!("resource template `{}` has no argument `{}`", "openmidi://accessible/{brand}/{model}", other), None)),
                 (uri, _) => return Err(rmcp::ErrorData::invalid_params(format!("unknown resource template `{uri}`"), None)),
             },
             _ => return Ok(CompleteResult::default()),
@@ -621,5 +946,6 @@ mod tests {
     #[test]
     fn regexes_compile() {
         LazyLock::force(&RE_1);
+        LazyLock::force(&RE_2);
     }
 }

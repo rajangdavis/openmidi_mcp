@@ -6,13 +6,16 @@ mcp "openmidi_mcp", version: "0.1.0",
     title: "OpenMIDI Dictionary",
     description: "Query Morningstar Engineering's OpenMIDI database (600+ MIDI pedals, amps, and synths) and resolve exact CC/PC specs.",
     website_url: "https://github.com/Morningstar-Engineering/openmidi",
-    instructions: "Use search_devices and get_device to inspect MIDI implementations, find_cc to locate CC numbers, and resolve_cc_spec to produce validated cc:<ch>:<cc>:<val> or expression cc:<ch>:<cc>:<min>:<max> strings." do
+    instructions: "Use search_devices and get_device to inspect MIDI implementations, find_cc and resolve_cc_spec for validated CC/expression specs, and describe_device_accessible, screen_reader_cc_index, and announce_midi_spec for screen-reader-optimized plain prose or semantic ARIA HTML output." do
   rust_crate "serde_json", "1"
   rust_crate "ureq", "2"
   rust_file "bindings/openmidi_model.rs", as: :openmidi_model
   rust_file "bindings/openmidi_store.rs", as: :openmidi_store
   rust_file "bindings/openmidi_query.rs", as: :openmidi_query
   rust_file "bindings/openmidi_spec.rs", as: :openmidi_spec
+  rust_file "bindings/openmidi_a11y_text.rs", as: :openmidi_a11y_text
+  rust_file "bindings/openmidi_a11y_doc.rs", as: :openmidi_a11y_doc
+  rust_file "bindings/openmidi_a11y_announce.rs", as: :openmidi_a11y_announce
 
   setting :data_dir, env: "OPENMIDI_DATA_DIR", optional: true,
                      description: "Directory containing OpenMIDI mapping.json and all.json (defaults to ./data or ~/.cache/openmidi-mcp)"
@@ -24,6 +27,9 @@ mcp "openmidi_mcp", version: "0.1.0",
   rust_fn :get_device, from: :openmidi_query, args: [:string, :string, :string, :bool], returns: :string
   rust_fn :find_cc, from: :openmidi_query, args: [:string, :string, :string, :string, :string, :i64], returns: :string
   rust_fn :resolve_cc_spec, from: :openmidi_spec, args: [:string, :string, :string, :string, :i64, :i64, :string], returns: :string
+  rust_fn :describe_device_accessible, from: :openmidi_a11y_doc, args: [:string, :string, :string, :string, :string, :string, :string], returns: :string
+  rust_fn :screen_reader_cc_index, from: :openmidi_a11y_doc, args: [:string, :string, :string, :string, :string, :string], returns: :string
+  rust_fn :announce_midi_spec, from: :openmidi_a11y_announce, args: [:string, :string, :string, :string, :string], returns: :string
   rust_fn :complete_brands, from: :openmidi_query, args: [:string, :string], returns: :string_list
   rust_fn :complete_models, from: :openmidi_query, args: [:string, :string], returns: :string_list
 
@@ -159,6 +165,84 @@ mcp "openmidi_mcp", version: "0.1.0",
     end
   end
 
+  params :AccessibleDeviceParams do
+    field :brand, :string, min_length: 1, description: "Brand slug or display name (e.g. 'meris', 'Strymon')"
+    field :model, :string, min_length: 1, description: "Model slug or display name (e.g. 'mercury7', 'Mobius')"
+    field :detail, :string, default: "standard", enum: ["brief", "standard", "full"], description: "Verbosity level for screen readers: 'brief' (1-paragraph summary), 'standard' (summary + setup + PC + top CCs), or 'full' (complete CC list)"
+    field :section, :string, default: "all", enum: ["all", "overview", "setup", "pc", "cc"], description: "Jump directly to a single section without listening to the rest"
+    field :cc_filter, :string, default: "", description: "Optional filter to narrow spoken CC entries (keyword or CC number)"
+    field :format, :string, default: "plain", enum: ["plain", "aria_html"], description: "'plain' for speech-friendly VoiceOver/NVDA prose (no pipe tables) or 'aria_html' for semantic WCAG HTML5 with landmarks, captions, and aria-live status"
+  end
+
+  tool :describe_device_accessible, params: :AccessibleDeviceParams,
+                                    title: "Screen-reader device description",
+                                    description: "Format a device's MIDI implementation for screen readers (VoiceOver/NVDA/JAWS) as clean linear prose or semantic ARIA HTML",
+                                    read_only: true, open_world: false do
+    body do |brand, model, detail, section, cc_filter, format|
+      out = rust(:describe_device_accessible, (setting(:data_dir) || ""), brand, model, detail, section, cc_filter, format)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :ScreenReaderCcIndexParams do
+    field :brand, :string, min_length: 1, description: "Brand slug or display name"
+    field :model, :string, min_length: 1, description: "Model slug or display name"
+    field :group_by, :string, default: "type", enum: ["type", "cc_number"], description: "Group CC announcements by OpenMIDI type or sort numerically by CC number"
+    field :query, :string, default: "", description: "Optional keyword or CC number filter"
+    field :format, :string, default: "plain", enum: ["plain", "aria_html"], description: "'plain' for numbered spoken lists or 'aria_html' for semantic HTML headings and lists"
+  end
+
+  tool :screen_reader_cc_index, params: :ScreenReaderCcIndexParams,
+                                title: "Screen-reader CC index",
+                                description: "Generate a navigable, screen-reader-optimized index of a device's MIDI Control Change messages",
+                                read_only: true, open_world: false do
+    body do |brand, model, group_by, query, format|
+      out = rust(:screen_reader_cc_index, (setting(:data_dir) || ""), brand, model, group_by, query, format)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :AnnounceMidiSpecParams do
+    field :spec, :string, min_length: 4, description: "MIDI message spec to announce: 'cc:<ch>:<cc>:<val>', 'cc:<ch>:<cc>:<min>:<max>', or 'pc:<ch>:<prog>'"
+    field :brand, :string, default: "", description: "Optional brand slug or display name to resolve the CC function and range in OpenMIDI"
+    field :model, :string, default: "", description: "Optional model slug or display name to resolve the CC function and range in OpenMIDI"
+    field :verbosity, :string, default: "normal", enum: ["terse", "normal", "detailed"], description: "Announcement verbosity for speech output"
+  end
+
+  tool :announce_midi_spec, params: :AnnounceMidiSpecParams,
+                            title: "Announce MIDI spec for screen readers",
+                            description: "Translate a compact MIDI spec ('cc:2:14:127', 'cc:2:4:0:127', 'pc:5:12') into a clear spoken screen-reader announcement cross-checked against OpenMIDI",
+                            read_only: true, open_world: false do
+    body do |spec, brand, model, verbosity|
+      out = rust(:announce_midi_spec, (setting(:data_dir) || ""), spec, brand, model, verbosity)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+  end
+
+  params :AccessibleWalkthroughPromptParams do
+    field :device, :string, min_length: 1, description: "Pedal, amp, or synth name (e.g. 'Meris Mercury 7', 'Strymon Mobius')"
+    field :goal, :string, optional: true, description: "Optional task (e.g. 'set MIDI channel and map expression pedal')"
+    field :verbosity, :string, optional: true, enum: ["brief", "standard", "full"], description: "Preferred screen-reader detail level (default: standard)"
+  end
+
+  prompt :accessible_walkthrough, params: :AccessibleWalkthroughPromptParams,
+                                  title: "Screen-reader MIDI walkthrough",
+                                  description: "Guide the assistant to look up a device in OpenMIDI and respond in VoiceOver/NVDA-friendly linear prose with spoken MIDI announcements" do
+    body do |device, goal, verbosity|
+      level = verbosity || "standard"
+      task = goal || "explain MIDI channel setup, connectors, and key Control Change mappings"
+      "Help a screen-reader user configure #{device} using openmidi_mcp (detail: #{level}).\n\n" +
+        "Accessibility rules for your response:\n" +
+        "1. Call search_devices if needed to resolve the exact brand and model slugs, then call describe_device_accessible (format: plain, detail: #{level}) and screen_reader_cc_index as needed.\n" +
+        "2. Whenever you produce a MIDI message spec via resolve_cc_spec, also call announce_midi_spec so every message has a clear spoken explanation.\n" +
+        "3. Lead with a one-sentence summary, use short numbered steps, avoid Markdown pipe tables and ASCII art, and spell out hardware connectors and physical switch/knob actions clearly.\n\n" +
+        "User goal: #{task}"
+    end
+  end
+
   resource :brands, uri: "openmidi://brands",
                     title: "OpenMIDI Brands",
                     description: "JSON directory of all brands and device counts in OpenMIDI",
@@ -182,6 +266,26 @@ mcp "openmidi_mcp", version: "0.1.0",
                     mime_type: "application/json" do
     body do |brand, model|
       out = rust(:get_device, (setting(:data_dir) || ""), brand, model, true)
+      raise(out) if out.start_with?("error:")
+      out
+    end
+
+    complete do |arg, typed|
+      if arg == "brand"
+        rust(:complete_brands, "", typed)
+      else
+        rust(:complete_models, "", typed)
+      end
+    end
+  end
+
+  resource :accessible_device, uri: "openmidi://accessible/{brand}/{model}",
+                               params: :DeviceUriParams,
+                               title: "Accessible OpenMIDI Device Reference",
+                               description: "Screen-reader-optimized plain-text MIDI implementation for one device",
+                               mime_type: "text/plain" do
+    body do |brand, model|
+      out = rust(:describe_device_accessible, (setting(:data_dir) || ""), brand, model, "full", "all", "", "plain")
       raise(out) if out.start_with?("error:")
       out
     end

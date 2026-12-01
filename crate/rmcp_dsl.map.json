@@ -2,112 +2,166 @@
   "source": "openmidi_mcp.rbst",
   "ranges": [
     {
-      "from": 18,
-      "to": 20,
-      "dsl_line": 40,
+      "from": 23,
+      "to": 25,
+      "dsl_line": 46,
       "what": "params `EmptyParams`"
     },
     {
-      "from": 22,
-      "to": 27,
-      "dsl_line": 54,
+      "from": 27,
+      "to": 32,
+      "dsl_line": 60,
       "what": "params `SyncParams`"
     },
     {
-      "from": 33,
-      "to": 42,
-      "dsl_line": 69,
+      "from": 38,
+      "to": 47,
+      "dsl_line": 75,
       "what": "params `ListBrandsParams`"
     },
     {
-      "from": 67,
-      "to": 86,
-      "dsl_line": 85,
+      "from": 72,
+      "to": 91,
+      "dsl_line": 91,
       "what": "params `SearchDevicesParams`"
     },
     {
-      "from": 119,
-      "to": 130,
-      "dsl_line": 105,
+      "from": 124,
+      "to": 135,
+      "dsl_line": 111,
       "what": "params `GetDeviceParams`"
     },
     {
-      "from": 154,
-      "to": 172,
-      "dsl_line": 122,
+      "from": 159,
+      "to": 177,
+      "dsl_line": 128,
       "what": "params `FindCcParams`"
     },
     {
-      "from": 211,
-      "to": 232,
-      "dsl_line": 141,
+      "from": 216,
+      "to": 237,
+      "dsl_line": 147,
       "what": "params `ResolveCcSpecParams`"
     },
     {
-      "from": 285,
-      "to": 293,
-      "dsl_line": 173,
+      "from": 290,
+      "to": 313,
+      "dsl_line": 168,
+      "what": "params `AccessibleDeviceParams`"
+    },
+    {
+      "from": 367,
+      "to": 386,
+      "dsl_line": 188,
+      "what": "params `ScreenReaderCcIndexParams`"
+    },
+    {
+      "from": 430,
+      "to": 445,
+      "dsl_line": 207,
+      "what": "params `AnnounceMidiSpecParams`"
+    },
+    {
+      "from": 477,
+      "to": 487,
+      "dsl_line": 225,
+      "what": "params `AccessibleWalkthroughPromptParams`"
+    },
+    {
+      "from": 506,
+      "to": 514,
+      "dsl_line": 257,
       "what": "params `DeviceUriParams`"
     },
     {
-      "from": 335,
-      "to": 337,
-      "dsl_line": 30,
+      "from": 557,
+      "to": 559,
+      "dsl_line": 36,
       "what": "helper `bool_filter`"
     },
     {
-      "from": 388,
-      "to": 398,
-      "dsl_line": 43,
+      "from": 610,
+      "to": 620,
+      "dsl_line": 49,
       "what": "tool `database_stats`"
     },
     {
-      "from": 400,
-      "to": 410,
-      "dsl_line": 58,
+      "from": 622,
+      "to": 632,
+      "dsl_line": 64,
       "what": "tool `sync_database`"
     },
     {
-      "from": 412,
-      "to": 426,
-      "dsl_line": 74,
+      "from": 634,
+      "to": 648,
+      "dsl_line": 80,
       "what": "tool `list_brands`"
     },
     {
-      "from": 428,
-      "to": 442,
-      "dsl_line": 94,
+      "from": 650,
+      "to": 664,
+      "dsl_line": 100,
       "what": "tool `search_devices`"
     },
     {
-      "from": 444,
-      "to": 458,
-      "dsl_line": 111,
+      "from": 666,
+      "to": 680,
+      "dsl_line": 117,
       "what": "tool `get_device`"
     },
     {
-      "from": 460,
-      "to": 474,
-      "dsl_line": 130,
+      "from": 682,
+      "to": 696,
+      "dsl_line": 136,
       "what": "tool `find_cc`"
     },
     {
-      "from": 476,
-      "to": 491,
-      "dsl_line": 150,
+      "from": 698,
+      "to": 713,
+      "dsl_line": 156,
       "what": "tool `resolve_cc_spec`"
     },
     {
-      "from": 495,
-      "to": 499,
-      "dsl_line": 162,
+      "from": 715,
+      "to": 729,
+      "dsl_line": 177,
+      "what": "tool `describe_device_accessible`"
+    },
+    {
+      "from": 731,
+      "to": 745,
+      "dsl_line": 196,
+      "what": "tool `screen_reader_cc_index`"
+    },
+    {
+      "from": 747,
+      "to": 761,
+      "dsl_line": 214,
+      "what": "tool `announce_midi_spec`"
+    },
+    {
+      "from": 766,
+      "to": 782,
+      "dsl_line": 231,
+      "what": "prompt `accessible_walkthrough`"
+    },
+    {
+      "from": 786,
+      "to": 790,
+      "dsl_line": 246,
       "what": "resource `brands`"
     },
     {
-      "from": 501,
-      "to": 506,
-      "dsl_line": 178,
+      "from": 792,
+      "to": 797,
+      "dsl_line": 262,
       "what": "resource `device`"
+    },
+    {
+      "from": 799,
+      "to": 804,
+      "dsl_line": 282,
+      "what": "resource `accessible_device`"
     }
   ]
 }
